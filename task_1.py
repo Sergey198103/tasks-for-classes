@@ -107,47 +107,125 @@ class Student:
             return
         return self.get_average_grade() > other.get_average_grade()
 
-# Проверка
+def average_student_grade(students, course):
+    total_sum = 0
+    count = 0
+    for student in students:
+        if course in student.grades:
+            total_sum += sum(student.grades[course])
+            count += len(student.grades[course])
+        return total_sum / count if count > 0 else 0
 
-# Создаем объекты
+def average_lecturer_grade(lecturers, course):
+    total_sum = 0
+    count = 0
+    for lecturer in lecturers:
+        if course in lecturer.grades:
+            total_sum += sum(lecturer.grades[course])
+            count += len(lecturer.grades[course])
+        return total_sum / count if count > 0 else 0
+
+
+# --- Полевые испытания ---
+
+# 2 экземпляра каждого класса
+student1 = Student('Сергей', 'Волков', 'муж')
+student2 = Student('Ангелина', 'Ветрова', 'жен')
 lecturer1 = Lecturer('Иван', 'Иванов')
-lecturer2 = Lecturer('Сергей', 'Сергеев')
-reviewer = Reviewer('Пётр', 'Петров')
-student1 = Student('Алёхина', 'Ольга', 'Ж')
-student2 = Student('Иван', 'Петров', 'М')
+lecturer2 = Lecturer('Александр', 'Петров')
+reviewer1 = Reviewer('Степан', 'Кучеров')
+reviewer2 = Reviewer('Алексей', 'Конев')
 
 # Привязываем курсы
 student1.courses_in_progress += ['Python', 'Git']
 student1.finished_courses += ['Введение в программирование']
-student2.courses_in_progress += ['Python']
+student2.courses_in_progress += ['Python', 'Git']
+student2.finished_courses += ['Введение в программирование']
 
 lecturer1.courses_attached += ['Python', 'Git']
-lecturer2.courses_attached += ['Python']
+lecturer2.courses_attached += ['Python', 'Git']
+reviewer1.courses_attached += ['Python', 'Git']
+reviewer2.courses_attached += ['Python', 'Git']
 
-reviewer.courses_attached += ['Python', 'Git']
+# Выставляем оценки (вызываем методы)
+reviewer1.rate_hw(student1, 'Python', 10)
+reviewer1.rate_hw(student1, 'Git', 9)
+reviewer2.rate_hw(student2, 'Python', 8)
+reviewer2.rate_hw(student2, 'Git', 7)
 
-# Выставляем оценки лекторам
-student1.rate_lecture(lecturer1, 'Python', 9)
-student1.rate_lecture(lecturer1, 'Git', 10)
-student1.rate_lecture(lecturer2, 'Python', 8)
+student1.rate_lecture(lecturer1, 'Python', 10)
+student1.rate_lecture(lecturer1, 'Git', 9)
+student2.rate_lecture(lecturer2, 'Python', 8)
+student2.rate_lecture(lecturer2, 'Git', 7)
 
-# Выставляем оценки студентам
-reviewer.rate_hw(student1, 'Python', 8)
-reviewer.rate_hw(student1, 'Git', 10)
-reviewer.rate_hw(student2, 'Python', 7)
-
-# Печатаем всех
-print(reviewer)
+# Печатаем всех (вызываем __str__)
+print(student1)
+print()
+print(student2)
 print()
 print(lecturer1)
 print()
-print(student1)
+print(lecturer2)
+print()
+print(reviewer1)
+print()
+print(reviewer2)
 print()
 
-# Сравниваем
-print(lecturer1 > lecturer2)   # True  (9.5 против 8.0)
-print(lecturer1 == lecturer2)  # False
-print(student1 < student2)     # False (9.0 против 7.0)
+# Сравниваем (вызываем __lt__, __gt__, __eq__)
+print(student1 > student2)
+print(lecturer1 < lecturer2)
+print(lecturer1 == lecturer2)
+print()
+
+# Собираем в списки и вызываем наши новые функции
+students_list = [student1, student2]
+lecturers_list = [lecturer1, lecturer2]
+
+print(f"Средняя оценка за домашние задания по Python: {average_student_grade(students_list, 'Python')}")
+print(f"Средняя оценка за лекции по Python: {average_lecturer_grade(lecturers_list, 'Python')}")
+
+# Проверка
+
+# Создаем объекты
+# lecturer1 = Lecturer('Иван', 'Иванов')
+# lecturer2 = Lecturer('Сергей', 'Сергеев')
+# reviewer = Reviewer('Пётр', 'Петров')
+# student1 = Student('Алёхина', 'Ольга', 'Ж')
+# student2 = Student('Иван', 'Петров', 'М')
+
+# Привязываем курсы
+# student1.courses_in_progress += ['Python', 'Git']
+# student1.finished_courses += ['Введение в программирование']
+# student2.courses_in_progress += ['Python']
+#
+# lecturer1.courses_attached += ['Python', 'Git']
+# lecturer2.courses_attached += ['Python']
+#
+# reviewer.courses_attached += ['Python', 'Git']
+
+# Выставляем оценки лекторам
+# student1.rate_lecture(lecturer1, 'Python', 9)
+# student1.rate_lecture(lecturer1, 'Git', 10)
+# student1.rate_lecture(lecturer2, 'Python', 8)
+
+# Выставляем оценки студентам
+# reviewer.rate_hw(student1, 'Python', 8)
+# reviewer.rate_hw(student1, 'Git', 10)
+# reviewer.rate_hw(student2, 'Python', 7)
+
+# Печатаем всех
+# print(reviewer)
+# print()
+# print(lecturer1)
+# print()
+# print(student1)
+# print()
+#
+# # Сравниваем
+# print(lecturer1 > lecturer2)   # True  (9.5 против 8.0)
+# print(lecturer1 == lecturer2)  # False
+# print(student1 < student2)     # False (9.0 против 7.0)
 
 # lecturer = Lecturer('Иван', 'Иванов')
 # reviewer = Reviewer('Пётр', 'Петров')
